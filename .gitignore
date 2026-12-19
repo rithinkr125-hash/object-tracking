@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/
+target/
+out/
+.next/
+.cache/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Large model files
+*.pt
+*.onnx
+*.bin
+*.h5
+*.safetensors
+
+# Logs and data output
+*.log
+logs/
+detections_log.csv
+abandoned_detections_log.csv
+line_zone_log.csv
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Model weights are downloaded on first run
+*.pt

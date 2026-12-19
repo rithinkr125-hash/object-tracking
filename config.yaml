@@ -1,0 +1,44 @@
+# =============================================================================
+# Shared configuration for main.py / abandoned_object_detection.py /
+# line_zone_monitor.py - edit values here instead of editing the scripts.
+#
+# `shared:` settings are used by all three scripts. Each script also has its
+# own section below for settings specific to it. If you add a new key, add it
+# on both sides: here, and in that script's "load config.yaml" block near the
+# top of the file.
+# =============================================================================
+
+shared:
+  model_path: "yolov8n.pt"     # swap to yolov8s.pt/m/l/x for more accuracy, or an exported
+                                # OpenVINO/ONNX path for faster CPU inference (see README)
+  device: "cpu"                 # 0 or "cuda:0" if you have a CUDA GPU
+  confidence_threshold: 0.5
+  tracker_config: "bytetrack.yaml"
+  video_source: 0                # webcam index, or a "path/to/file.mp4" / "rtsp://..." string
+  frame_skip: 1
+  resize_width: 640               # set to null for native camera resolution
+  print_to_console: true
+  log_to_csv: true
+  show_fps: true
+
+main:
+  csv_log_path: "detections_log.csv"
+  window_name: "YOLOv8 + ByteTrack  |  press 'q' to quit"
+
+abandoned_object:
+  csv_log_path: "abandoned_detections_log.csv"   # separate file so it doesn't overwrite main.py's log
+  window_name: "Abandoned Object Detection  |  press 'q' to quit"
+  watched_classes: ["backpack", "handbag", "suitcase"]
+  stationary_pixel_threshold: 25
+  person_proximity_pixels: 150
+  abandoned_time_seconds: 15
+
+line_zone:
+  csv_log_path: "line_zone_log.csv"
+  window_name: "Line/Zone Monitor  |  press 'q' to quit"
+  mode: "line"                    # "line" or "zone"
+  watched_classes: ["person"]
+  zone_dwell_alert_seconds: 10
+  auto_calibrate: true
+  line_points: [[100, 300], [540, 300]]     # used only if auto_calibrate is false, mode is "line"
+  zone_rect: [[150, 120], [480, 400]]       # used only if auto_calibrate is false, mode is "zone"
